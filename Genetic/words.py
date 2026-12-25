@@ -1,40 +1,61 @@
 #==================================================
 # WORDS | Creacion de las palabras
 #==================================================
-
 import random
 import string
 
 from config.config import load_config
 
 
-# Crea una lista con las palabras 
-def list_creator(parents):
+# == Crea una Generacion de Palabras ==
+def list_creator(parents) -> str:
+    '''
+    Entra los padres de una generacion, tras traspasar los genes y mutarlos,
+        devuelve una generacion nueva la cual depende totalmente de esta entrada.
+        Si no hay padres se crea de manera aleatoria la nueva generacion
+    ---
+    Entrada → Lista de los "padres"
+        (Si esta vacia, crea la salida sin depender de los padres)
+    Salida → Lista de la nueva poblacion, "hijos"
+    '''
     config = load_config()
+
+    WORDS_FOR_GEN = config.get("WORDS_FOR_GEN", 100)
     poblation = []
     
     if not parents:
-        for _ in range(config["WORDS_FOR_GEN"]):
+        for _ in range(WORDS_FOR_GEN):
             poblation.append(word_creator())
     else:
         poblation = word_genetic(parents)
 
     return poblation
 
-# Crea una palabra aleatorizada entre las posibilidades
-def word_creator():
+# == Crea una Palabra ==
+def word_creator() -> str:
+    '''
+    Se llama a esta funcion y devuelve una unica cadena de texto la cual
+        es elegida aleatoriamente a traves de la posibilidades de caracteres permitidos
+    ---
+    Salida → Cadena de texto aleatoria entre las palabras permitidas
+    '''
     config = load_config()
+
+    LENGTH_WORD = config.get("LENGTH_WORD", 20)
     possibilities = words_possibilities()
     word = ""
 
-    for _ in range(config["LENGTH_WORD"]):
+    for _ in range(LENGTH_WORD):
         palabra = random.choice(possibilities)
         word += palabra
 
     return word
 
-# Guarda todas las posibles letras
-def words_possibilities():
+# == Recolecta las Posibles Letras ==
+def words_possibilities() -> str:
+    '''
+    
+    '''
     config = load_config()
     possibilities = ""
 
